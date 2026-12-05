@@ -1,0 +1,17 @@
+name: macOS VM
+on:
+  workflow_dispatch:
+
+jobs:
+  start-mac:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run macOS script
+        env:
+          NGROK_AUTH_TOKEN: 3N3DvqgfesiP6Vj9SGenp1SCy6C_6ekfSe5zthvEaDRLNDz8i
+        run: |
+          chmod +x ./mac/start.sh
+          ./mac/start.sh "3N3DvqgfesiP6Vj9SGenp1SCy6C_6ekfSe5zthvEaDRLNDz8i"
